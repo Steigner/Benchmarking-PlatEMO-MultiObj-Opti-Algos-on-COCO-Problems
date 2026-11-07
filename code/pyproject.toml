@@ -1,0 +1,17 @@
+[project]
+name = "platemo-bbob-biobj-analysis"
+version = "0.1.0"
+description = "Analysis of 129 PlatEMO algorithms on the COCO bbob-biobj suite: ECDF features and archetypal analysis"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "cocopp==2.8.2",
+    "coco-visualize==0.2.0rc1",
+    "polars>=1.38",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "matplotlib>=3.6",
+    "scipy>=1.13",
+    "scikit-learn>=1.4",
+    "xlsxwriter>=3.0",
+]
