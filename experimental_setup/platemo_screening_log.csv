@@ -48,7 +48,7 @@ CoMMEA,CoMMEA,2023,<multi> <real/integer/label/binary/permutation> <multimodal>,
 CPSMOEA,CPS-MOEA,2015,<multi> <real/integer> <expensive>,0.2006759,0.0257227,0.0357477,0.4061685,0.3506852,0.4504424,3.5055582,3.2503175,4.1993536,1.479,passed,,1,
 CSEA,CSEA,2019,<multi/many> <real/integer> <expensive>,error,error,error,,,,,,,,failed,prescreen1,0,
 CSEMT,CSEMT,2024,<multi> <real/integer/label/binary/permutation> <constrained>,0.0020203,0.0019889,0.0023382,1.0974215,0.9017593,1.0282212,16.8316858,14.0042508,14.2841296,6.091,passed,,1,
-CTAEA,C-TAEA,2018,<multi/many> <real/integer/label/binary/permutation> <constrained>,0.139103,0.1259554,0.1508674,10.0297895,4.8599179,5.4906117,54.9808401,47.2319766,48.514705,20.348,too_slow,speed_test,0,
+CTAEA,C-TAEA,2018,<multi/many> <real/integer/label/binary/permutation> <constrained>,0.139103,0.1259554,0.1508674,10.0297895,4.8599179,5.4906117,54.9808401,47.2319766,48.514705,20.348,too_slow,speed_test,0,admitted to the speed test despite a runtime above 10 s on f11 in prescreen2
 CTSEA,C-TSEA,2021,<multi/many> <real/integer/label/binary/permutation> <constrained>,0.0229353,0.0170821,0.0182273,0.8460318,0.6501229,0.734742,15.6839273,8.2187773,7.6333118,4.257,passed,,1,
 DAEA,DAEA,2021,<multi> <binary>,0.0336333,0.0154737,0.0204181,0.5635764,0.3467423,0.4096106,6.4235733,3.148788,3.6457662,1.784,passed,,1,
 DBEMTO,DBEMTO,2023,<multi> <real/integer/label/binary/permutation> <constrained>,0.0019624,0.0015802,0.0024117,error,error,error,,,,,failed,prescreen2,0,
