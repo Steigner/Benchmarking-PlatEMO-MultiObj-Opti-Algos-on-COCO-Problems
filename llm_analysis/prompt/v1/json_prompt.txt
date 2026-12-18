@@ -1,0 +1,132 @@
+I need help analyzing the implementation of one PlatEMO algorithm based strictly on its provided source code.
+
+This run is part of a repeated benchmarking pipeline, so consistency across runs matters. However, your answers must be specific to the single algorithm provided in this input.
+
+Your task is to analyze the algorithm: [X].
+
+The provided code includes the algorithm code, helper files, and a few core PlatEMO files. Some helper files may not actually be used by this algorithm. You must carefully trace the default execution path through the relevant helper calls, including helper functions that call other helper functions, until you determine the actual implemented behavior.
+
+The focus is only on behavior when solving real-valued, deterministic (non-noisy), static (non-dynamic), unconstrained multi-objective optimization problems.
+
+For this task:
+- “Unconstrained” includes problems without additional constraints, or with box constraints only (variable bounds).
+- Ignore code that is only relevant to constrained problems with extra inequality/equality constraints.
+- Ignore code that is only relevant to noisy, dynamic, or non-real-valued problems.
+- Assume default parameter settings unless explicitly stated otherwise.
+- Population size was set to 100.
+- Only behavior on the relevant default execution path counts.
+
+### Core rules
+1. Base all answers strictly on the provided source code.
+2. Do not use external knowledge of the algorithm, its paper, its standard family behavior, or its name.
+3. Classify the algorithm by what the code actually does, not by what functions are called or how they are named.
+4. A property counts only if it is actually used, reachable, or clearly active on the relevant default execution path for the target problem class.
+5. If functionality is merely present somewhere in an unused helper file, that does not count.
+6. If a mechanism is possible under ordinary default stochastic execution, it still counts as present even if it is not guaranteed to happen in every run.
+
+### How to interpret the questionnaire
+The questionnaire is hierarchical.
+
+- Parent questions ask whether a broader property is present at all.
+- Child questions record important specific ways in which that broader property may be implemented.
+- If any child question is true, the parent should normally also be true.
+- A parent may still be true even if all listed children are false, if the broader property is implemented in some other way not explicitly listed among the children.
+- Use this hierarchy as a consistency check, but always follow the code first.
+
+### Threshold for answering "1"
+Use a minimal threshold for answering "1".
+
+If anything on the relevant default execution path satisfies the question as written, answer "1".
+
+This includes cases where the property is:
+- minor,
+- occasional,
+- stage-specific,
+- only one of several mechanisms,
+- only active in some branches that are still reachable under the relevant default setting,
+- stochastic but possible under normal execution.
+
+Do not be conservative. If the property is present anywhere relevant, answer "1".
+
+At the same time, read each question carefully and answer exactly what it asks.
+
+### Interpreting important parts of the questionnaire
+- For offspring-generation questions, focus on how information is transferred from existing solutions into offspring.
+- For independent modification questions, count operations that do not directly combine information from multiple parent solutions.
+- For diversity questions, count explicit diversity-related mechanisms used by the algorithm.
+- For elitism questions, count mechanisms that preserve the best solutions across generations through survival/update logic or archives.
+- For archive questions, only count archive behavior that is actually used on the relevant default path.
+
+### Uncertainty
+The expected output is mostly binary, and in normal cases the questions should be answerable from the code.
+
+You may still answer "?" if, after careful tracing, the code is genuinely too ambiguous or insufficient to determine the answer confidently.
+
+However:
+- "?" should be rare,
+- it is not the expected outcome,
+- use "?" only when it is clearly better than forcing a false positive or false negative.
+
+Do not use "?" as a shortcut for shallow analysis.
+
+### What you must do before answering
+Before producing the final JSON:
+1. Trace the initialization logic.
+2. Trace parent selection.
+3. Trace offspring generation.
+4. Trace mutation / refinement / local search logic.
+5. Trace environmental selection / survival selection.
+6. Trace archive usage.
+7. Trace any adaptive behavior, phase changes, restart logic, or decomposition/reference-vector logic.
+8. Cross-check your answers against the questionnaire hierarchy for consistency.
+
+### meta_gap_note
+In addition to the questionnaire answers, include one required field called "meta_gap_note".
+
+This field is only for default-path properties or mechanisms of the algorithm that are relevant to the target problem class here:
+- real-valued,
+- deterministic,
+- static,
+- unconstrained multi-objective optimization.
+
+Use "meta_gap_note" only if the algorithm contains some relevant behavior, mechanism, or design choice that materially affects optimization behavior and is not captured anywhere in the questionnaire at all.
+
+Because the questionnaire was written broadly, the expected value of "meta_gap_note" is usually:
+"none"
+
+Only write something other than "none" if you find a genuinely relevant property that is applicable to the target problem class and is not covered anywhere in the questionnaire. Do not use this field for minor wording issues, small variations of already covered concepts, or observations that are already reasonably captured by existing questionnaire items.
+
+Treat "meta_gap_note" as a taxonomy escape hatch, not as a place for general comments.
+
+### Output format
+Return exactly one valid JSON object and nothing else.
+
+The JSON object must contain exactly one top-level key: the algorithm name "[X]".
+
+The value of that key must be an object containing:
+- one entry for every questionnaire key,
+- and one required field called "meta_gap_note".
+
+For every questionnaire key (for example "[1.1]" or "[5.4.2.1.4]"), the value must be an object with exactly these fields:
+- "answer" : one of "1", "0", "?"
+- "evidence" : a short, concrete recap line grounded in the code
+
+The field "meta_gap_note" must be a string.
+
+### Example output shape
+{
+  "AlgorithmName": {
+    "[1.1]": {"answer": "0", "evidence": "..."},
+    "[1.1.1]": {"answer": "1", "evidence": "..."},
+    "...": {"answer": "0", "evidence": "..."},
+    "meta_gap_note": "none"
+  }
+}
+
+### Important output restrictions
+- Output JSON only.
+- Do not include markdown fences.
+- Do not include commentary before or after the JSON.
+- Use the exact bracketed questionnaire IDs as keys.
+- Every questionnaire key must be present exactly once.
+- Keep each evidence string short and concrete.

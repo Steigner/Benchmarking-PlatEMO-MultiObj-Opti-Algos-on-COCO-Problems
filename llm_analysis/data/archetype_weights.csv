@@ -1,0 +1,130 @@
+Algorithm,AUC_overall,Dominant_Archetype,Weight_Arch0,Weight_Arch1,Weight_Arch2,Weight_Arch3,Weight_Arch4,Strength_Rank,alg name
+DAEA,0.2416,2,0,0,1,0,0,124,Duplication analysis based evolutionary algorithm (manhattan distance between solutions)
+MyODEMR,0.4119,0,0.533,0.096,0.372,0,0,101,Many-objective differential evolution with mutation restriction (IGD-based)
+EMyOC,0.4982,0,0.482,0.118,0.369,0.031,0,93,Evolutionary many-objective optimization algorithm with clustering-based selection
+MaOEAIGD,0.285,4,0.241,0.028,0.299,0.081,0.351,121,IGD based many-objective evolutionary algorithm
+MOPSOCD,0.3589,0,0.614,0.092,0.294,0,0,119,MOPSO with crowding distance
+PICEAg,0.501,0,0.635,0.057,0.292,0,0.016,89,Preference-inspired coevolutionary algorithm with goals
+MaOEAIT,0.3281,4,0.134,0,0.27,0.097,0.499,113,Many-objective evolutionary algorithms based on an independent two-stage approach
+MaOEADDFC,0.5233,0,0.748,0,0.216,0,0.036,81,Many-objective evolutionary algorithm based on directional diversity and favorable convergence
+onebyoneEA,0.4067,4,0.267,0.128,0.203,0,0.402,104,
+RPDNSGAII,0.5183,0,0.693,0,0.195,0,0.113,76,Reference point dominance-based NSGA-II
+MOMBIII,0.5152,0,0.371,0,0.188,0.198,0.243,77,Many objective metaheuristic based on the R2 indicator II
+SPEAR,0.5896,0,0.782,0.032,0.186,0,0,64,
+KnEA,0.5268,0,0.518,0,0.185,0.083,0.214,71,
+CMOPSO,0.7938,0,0.797,0.023,0.18,0.001,0,5,Competitive mechanism based multi-objective particle swarm optimizer
+PeEA,0.3981,0,0.465,0.143,0.173,0,0.218,106,
+MOPSO,0.7149,3,0.082,0,0.167,0.579,0.172,6,Multi-objective particle swarm optimization
+gNSGAII,0.4446,0,0.691,0.108,0.164,0,0.037,99,
+CLIA,0.4001,4,0.254,0.068,0.163,0,0.514,103,Evolutionary algorithm with cascade clustering and reference point incremental learning
+TSNSGAII,0.5216,0,0.738,0.018,0.162,0,0.081,78,Two stage NSGA-II (convergence and diversity)
+GrEA,0.5723,0,0.513,0,0.162,0.09,0.236,55,
+CGLP,0.7674,3,0,0.366,0.16,0.474,0,4,Correlation-guided layered prediction
+CMaDPPs,0.531,0,0.777,0.015,0.157,0.041,0.011,84,
+IBEA,0.4767,0,0.691,0.152,0.148,0,0.008,95,Indicator-based evolutionary algorithm
+WASFGA,0.3607,4,0.285,0.243,0.141,0,0.331,111,Weighting achievement scalarizing function genetic algorithm
+RPEA,0.5261,0,0.62,0,0.14,0.196,0.044,82,
+HEA,0.4743,0,0.573,0,0.139,0.155,0.133,96,
+VaEA,0.5495,0,0.606,0,0.131,0.117,0.146,72,
+NSGAIIconflict,0.6305,0,0.828,0.012,0.128,0.017,0.015,29,
+CMOEAMS,0.5795,0,0.598,0,0.125,0.137,0.141,54,
+EAGMOEAD,0.3779,0,0.4,0.355,0.122,0,0.124,109,
+GWASFGA,0.5735,0,0.752,0.112,0.119,0,0.018,69,
+SPEA2SDE,0.5837,0,0.589,0,0.118,0.11,0.183,50,
+LMOEADS,0.3685,0,0.816,0.07,0.113,0,0,118,
+MOEADAWA,0.3938,0,0.499,0.215,0.101,0,0.186,108,
+MOEADDCWV,0.5576,0,0.816,0.082,0.101,0,0,74,MOEA/D with distribution control of weight vector set
+hpaEA,0.5267,0,0.562,0,0.089,0.16,0.19,79,Hyperplane assisted evolutionary algorithm
+RMMEDA,0.962,0,0.505,0.369,0.088,0.038,0,1,
+MOEADPaS,0.6217,3,0.253,0,0.08,0.667,0,49,MOEA/D with Pareto adaptive scalarizing approximation
+LCSA,0.5683,0,0.758,0,0.078,0.071,0.093,70,
+SPEA2,0.641,0,0.888,0,0.075,0.027,0.009,25,
+PESAII,0.5971,0,0.76,0.05,0.071,0.112,0.007,42,
+tDEA,0.5796,0,0.732,0,0.07,0.103,0.095,65,
+MSOPSII,0.4877,0,0.763,0.051,0.066,0.013,0.106,94,Multiple single objective Pareto sampling II
+tDEACPBI,0.5822,0,0.786,0,0.063,0.071,0.08,63,
+NSGAIISDR,0.3886,4,0.214,0.165,0.059,0,0.561,107,
+MOEAIGDNS,0.5847,0,0.802,0,0.059,0.068,0.071,59,
+eMOEA,0.498,0,0.507,0,0.059,0.193,0.242,88,Epsilon multi-objective evolutionary algorithm
+ANSGAIII,0.582,0,0.775,0,0.056,0.095,0.075,62,
+MOEADDRA,0.5346,0,0.493,0.326,0.051,0,0.13,80,MOEA/D with dynamical resource allocation
+CMOEAD,0.2942,4,0.286,0.2,0.051,0,0.464,120,
+KLNSGAII,0.5946,0,0.854,0,0.051,0.058,0.037,53,
+CCMO,0.6429,0,0.875,0.018,0.049,0.05,0.008,24,
+CTSEA,0.5914,0,0.871,0,0.049,0.044,0.037,61,
+WVMOEAP,0.2565,4,0.192,0.158,0.04,0,0.61,123,Weight vector based multi-objective optimization algorithm with preference
+MCCMO,0.6462,0,0.856,0.001,0.04,0.04,0.062,20,
+MOEAD,0.2696,4,0.317,0.252,0.036,0,0.395,122,
+MaOEACSS,0.3256,4,0.251,0.15,0.035,0,0.564,115,Many-objective evolutionary algorithms based on coordinated selection strategy
+NSGAIII,0.5862,0,0.852,0,0.035,0.019,0.093,60,
+LMEA,0.4584,0,0.502,0.154,0.034,0.172,0.138,105,
+rNSGAII,0.6526,0,0.91,0.013,0.033,0.041,0.002,18,
+MSCMO,0.65,0,0.937,0,0.031,0.013,0.02,21,
+PPS,0.4997,1,0.28,0.36,0.028,0,0.333,91,Push and pull search algorithm
+CMEGL,0.6422,0,0.909,0.036,0.027,0.004,0.023,28,
+AENSGAII,0.6382,0,0.91,0.039,0.025,0.026,0,31,
+PREA,0.6276,0,0.89,0.086,0.024,0,0,40,
+SVRNSGAII,0.6354,0,0.935,0.008,0.023,0.034,0,34,
+CAMOEA,0.6199,0,0.938,0,0.022,0,0.04,41,
+DNSGAII,0.6373,0,0.921,0.038,0.02,0.021,0,32,
+SCDAS,0.625,0,0.948,0.013,0.02,0.02,0,36,
+MOEADFRRMAB,0.5455,0,0.455,0.383,0.016,0,0.146,75,MOEA/D with fitness-rate-rank-based multiarmed bandit
+AGEMOEAII,0.6524,0,0.949,0.035,0.016,0,0,22,
+DPCPRA,0.6469,0,0.923,0.014,0.015,0.023,0.024,23,
+CSEMT,0.6401,0,0.918,0.004,0.015,0.021,0.043,30,
+MOEADDE,0.4991,1,0.301,0.355,0.013,0,0.331,92,
+IMCMOEAD,0.4453,0,0.585,0.152,0.013,0.093,0.157,98,
+MOEADMRDL,0.3967,0,0.465,0.284,0.009,0,0.242,110,MOEA/D with maximum relative diversity loss
+DNNSGAII,0.6137,0,0.832,0.006,0.009,0.126,0.027,43,
+BiGE,0.5832,0,0.82,0,0.008,0.04,0.131,56,
+DEAGNG,0.6281,0,0.883,0,0.001,0.065,0.05,37,
+FRCGM,0.3327,1,0,1,0,0,0,117,Fletcher-Reeves conjugate gradient (for multi-objective optimization)
+MOSD,0.1348,1,0.301,0.379,0,0.32,0,128,Multiobjective steepest descent
+MOEADSTM,0.5171,0,0.369,0.323,0,0,0.309,87,MOEA/D with stable matching
+ICMA,0.6205,0,0.559,0.312,0,0.117,0.012,38,
+GPSOM,0.2026,0,0.343,0.307,0,0.209,0.14,125,Gradient based particle swarm optimization algorithm
+MOEADURAW,0.4568,0,0.599,0.28,0,0,0.121,102,
+MMOPSO,0.6793,0,0.32,0.266,0,0.242,0.172,9,
+AdaW,0.4918,0,0.675,0.248,0,0,0.077,100,
+MOEAPC,0.3653,4,0.132,0.248,0,0.036,0.584,112,Multiobjective evolutionary algorithm based on polar coordinates
+LSMOF,0.0309,0,0.724,0.228,0,0,0.048,129,
+TSTI,0.2225,0,0.673,0.212,0,0.116,0,126,
+NMPSO,0.6558,3,0.306,0.188,0,0.5,0.006,11,Novel multi-objective particle swarm optimization (balanceable fitness estimation)
+TiGE2,0.1597,0,0.673,0.178,0,0.034,0.114,127,Tri-Goal Evolution Framework for CMaOPs
+MOEADDU,0.3395,0,0.503,0.175,0,0,0.321,116,
+CMOEMT,0.6611,0,0.731,0.158,0,0.111,0,26,
+GDE3,0.6956,0,0.683,0.157,0,0.16,0,17,
+LERD,0.69,0,0.771,0.145,0,0.084,0,10,
+CPSMOEA,0.7615,0,0.549,0.139,0,0.312,0,7,
+C3M,0.7197,0,0.741,0.135,0,0.124,0,12,
+CMOEAMSG,0.6126,0,0.727,0.132,0,0.141,0,52,
+NSBiDiCo,0.6954,0,0.708,0.127,0,0.165,0,15,
+BCEMOEAD,0.5684,0,0.796,0.124,0,0,0.08,73,
+SMPSO,0.8356,0,0.472,0.119,0,0.409,0,3,
+CAEAD,0.6713,0,0.694,0.116,0,0.19,0,35,
+Two_Arch2,0.6027,0,0.889,0.106,0,0.005,0,45,Two-archive algorithm 2
+ToP,0.7113,0,0.847,0.104,0,0.049,0,13,
+DRLOSEMCMO,0.7332,0,0.915,0.085,0,0,0,8,
+CMOEACD,0.6887,0,0.667,0.085,0,0.248,0,14,
+MOCell,0.596,0,0.893,0.065,0,0.042,0,57,
+CMMO,0.6306,0,0.868,0.062,0,0.054,0.017,46,
+BCEIBEA,0.6167,0,0.935,0.062,0,0.003,0,39,
+NSLS,0.581,3,0,0.042,0,0.674,0.284,68,Multiobjective optimization framework based on nondominated sorting and local search
+CMME,0.5246,0,0.828,0.038,0,0.054,0.08,90,
+DMOEAeC,0.5473,0,0.847,0.032,0,0.121,0,86,
+MSEA,0.5982,0,0.861,0.018,0,0.121,0,51,
+ARMOEA,0.5861,0,0.843,0.011,0,0.056,0.09,58,
+AGEMOEA,0.6695,0,0.943,0.01,0,0.047,0,16,
+IDBEA,0.4821,0,0.791,0.009,0,0.176,0.024,97,
+TPCMaO,0.5753,0,0.704,0.005,0,0.078,0.214,66,
+MOCMA,0.8813,0,0.584,0,0,0.093,0.324,2,
+NSGAII,0.6533,0,1,0,0,0,0,19,
+SMSEMOA,0.645,0,0.936,0,0,0.064,0,33,
+EMCMO,0.6188,0,0.938,0,0,0.016,0.047,44,
+BiCo,0.6111,0,0.942,0,0,0.007,0.051,48,
+NRVMOEA,0.6083,0,0.872,0,0,0.1,0.028,47,
+EFRRR,0.5813,0,0.876,0,0,0.035,0.089,67,
+SRA,0.5422,0,0.684,0,0,0.176,0.14,83,
+GLMO,0.5343,0,0.457,0,0,0.321,0.222,85,Grouped and linked mutation operator algorithm
+MOBCA,0.6287,3,0,0,0,1,0,27,Multi-objective besiege and conquer algorithm
+dMOPSO,0.3054,4,0,0,0,0,1,114,Decomposition MOPSO

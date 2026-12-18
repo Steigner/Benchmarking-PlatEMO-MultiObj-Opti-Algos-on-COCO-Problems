@@ -1,0 +1,10 @@
+# Python 3.14+
+numpy
+pandas
+scipy
+matplotlib
+ipython
+jupyterlab
+jupyter
+# Required only for data_preparation/01_query_llm.py.
+openrouter

@@ -1,0 +1,161 @@
+Section 1: Boundary Handling
+[1.1] Does the algorithm implement any mechanism to handle solutions that fall outside the variable bounds?
+  [1.1.1] Does the algorithm prevent out-of-bounds candidate solutions from being evaluated as-is?
+    [1.1.1.1] Are out-of-bounds samples clipped to the nearest boundary before evaluation?
+    [1.1.1.2] Are out-of-bounds samples transformed (e.g., reflected, wrapped, or repaired) to fall within bounds before evaluation (other than simple min/max boundary clipping)?
+    [1.1.1.3] Are out-of-bounds samples rejected and not evaluated?
+  [1.1.2] Does the algorithm allow evaluation of out-of-bounds solutions but penalize them?
+
+Section 2: Adaptations of the Algorithm
+[2.1] Does the algorithm adapt its behavior to the dimensionality of the problem’s search space?
+  [2.1.1] Do any parameters of the algorithm depend explicitly on the dimensionality of the search space?
+  [2.1.2] Does the use of any operator or procedure depend explicitly on the dimensionality of the search space?
+[2.2] Does the algorithm normalize the objective values?
+  [2.2.1] Is objective normalization influenced by evaluated dominated solutions?
+  [2.2.2] Does objective normalization use only non-dominated solutions?
+[2.3] Does the algorithm modify its behavior during the optimization process?
+  [2.3.1] Does the algorithm change its parameters during the run?
+    [2.3.1.1] Are parameters changed according to a predefined schedule (deterministic) during the run?
+    [2.3.1.2] Are parameters adapted based on feedback from the search process (adaptive) during the run?
+    [2.3.1.3] Are parameters encoded within solutions and evolved (self-adaptive) during the run?
+  [2.3.2] Does the algorithm change which operators (or their probability) are being used during the run?
+    [2.3.2.1] Is operator use changed according to a predefined schedule (deterministic) during the run?
+    [2.3.2.2] Is operator use selected or adjusted based on performance feedback (adaptive) during the run?
+    [2.3.2.3] Is operator use encoded within solutions and evolved (self-adaptive) during the run?
+  [2.3.3] Does the algorithm adapt its state variables during the run?
+    [2.3.3.1] Does the algorithm adapt its normalization of the objective values during the run?
+[2.4] Does the algorithm operate in multiple distinct phases or stages?
+
+Section 3: Initialization
+[3.1] Is the initial population generated randomly?
+  [3.1.1] Is the initial random sampling uniform over the search space?
+  [3.1.2] Is the initial random sampling based on a normal (Gaussian) distribution?
+  [3.1.3] Is a structured sampling method used for initialization (e.g., Latin hypercube, Sobol)?
+[3.2] Does the initialization include an explicit mechanism that improves coverage of the search space beyond ordinary random sampling?
+[3.3] Is the initialization biased toward specific regions of the search space?
+  [3.3.1] Is the initialization biased toward the center of the search space?
+[3.4] Is the initial population refined (e.g., repaired, filtered, or locally improved) after sampling? (Boundary handling is not included here.)
+
+Section 4: Strategies
+Subsection 4.1: Restarts
+[4.1.1] Does the algorithm include a restart mechanism?
+  [4.1.1.1] Is restarting triggered by total evaluation count?
+  [4.1.1.2] Is restarting triggered by explicit convergence or stagnation indicators?
+  [4.1.1.3] Is restarting triggered by population size or diversity conditions?
+  [4.1.1.4] Are previously found solutions reused after a restart?
+
+Subsection 4.2: Search Variable Grouping/Reformulations
+[4.2.1] Does the algorithm explicitly partition search variables into groups?
+  [4.2.1.1] Is the variable grouping fixed throughout the run?
+  [4.2.1.2] Is the variable grouping updated during the run?
+  [4.2.1.3] Are different operators applied to different variable groups?
+  [4.2.1.4] Does the algorithm use clustering, perturbation, or correlation analysis to automatically discover relationships between search variables?
+[4.2.2] Does the algorithm explicitly transform, reduce, or reformulate the decision space (e.g., via PCA, subspace learning, or weight-variable mapping) prior to or during offspring generation?
+
+Section 5: Population
+Subsection 5.1: Population Structure
+[5.1.1] Does the algorithm maintain a population of solutions?
+  [5.1.1.1] Is the population size (after environmental selection) fixed during the run?
+  [5.1.1.2] Is the population organized in a fixed topology (e.g., grid, ring)?
+  [5.1.1.3] Does the algorithm maintain multiple active populations simultaneously?
+    [5.1.1.3.1] Do different populations use different selection criteria?
+    [5.1.1.3.2] Do different populations perform environmental selection independently?
+    [5.1.1.3.3] Do different populations generate offspring independently?
+    [5.1.1.3.4] Do the populations interact such that the evaluation or selection in one population depends on the state of another (co-evolution)?
+[5.1.2] Does the algorithm maintain an external archive of selected solutions?
+  [5.1.2.1] Is the external archive used (either directly as candidate solutions, or indirectly to compute reference points/ideal points) when deciding which solutions survive into the active population?
+  [5.1.2.2] Are archived solutions reintroduced into the active population?
+  [5.1.2.3] Is the external archive used for offspring generation?
+  [5.1.2.4] Is the external archive used for training surrogate models?
+  [5.1.2.5] Is the external archive strictly bounded in size?
+    [5.1.2.5.1] Does the external archive use a distance- or density-based metric to remove solutions when full?
+    [5.1.2.5.2] Does the external archive use an indicator-based metric (e.g., Hypervolume contribution) to remove solutions when full?
+[5.1.3] Does the algorithm maintain additional internal state or memory beyond the active population and archive?
+  [5.1.3.1] Does the algorithm store historical populations or solutions?
+  [5.1.3.2] Does the algorithm maintain per-solution state (e.g., velocities, strategy parameters)?
+  [5.1.3.3] Does the algorithm maintain global state variables that influence the search (e.g., success rates)?
+  [5.1.3.4] Does the algorithm maintain weight vectors or reference points?
+
+Subsection 5.2: Replacement Strategy
+[5.2.1] Does the algorithm use steady-state replacement (strict 1-by-1 incremental evaluation and replacement) rather than generational replacement?
+[5.2.2] Does the algorithm enforce strict elitism (non-dominated points are discarded from the active population only once the active population is full of non-dominated points)?
+
+Subsection 5.3: Parent Selection
+[5.3.1] Are parents explicitly selected to generate offspring?
+  [5.3.1.1] Is parent selection stochastic (probabilistic)?
+    [5.3.1.1.1] Do the solutions have different (non-uniform) chances of being chosen in parent selection?
+      [5.3.1.1.1.1] Does the probability of being chosen scale with the same score as in environmental selection criteria?
+      [5.3.1.1.1.2] Is tournament selection used for parent selection?
+      [5.3.1.1.1.3] Is parent selection probability proportional to a score or rank (e.g., Roulette Wheel or Stochastic Universal Sampling)?
+  [5.3.1.2] Is parent selection restricted to a neighborhood?
+    [5.3.1.2.1] Is parent selection restricted to a neighborhood defined in search space?
+    [5.3.1.2.2] Is parent selection restricted to a neighborhood defined in objective space?
+    [5.3.1.2.3] Is parent selection restricted to a neighborhood defined using decomposition weight vectors or reference points?
+
+Subsection 5.4: Offspring Generation from Parents
+[5.4.1] Does the algorithm use multiple distinct offspring-generation schemes for transferring information from parent solutions to offspring? Multiple schemes means distinct alternative parent-to-offspring generation routes (e.g., GA route vs. DE route, or GA route vs. model-based sampling route).
+[5.4.2] Are existing solutions used to generate new offspring?
+  [5.4.2.1] Are components from multiple solutions combined to create an offspring?
+    [5.4.2.1.1] Are components from exactly 2 solutions combined to create an offspring?
+    [5.4.2.1.2] Are components from exactly 3 solutions combined to create an offspring?
+    [5.4.2.1.3] Are components from more than 3 solutions combined to create an offspring?
+    [5.4.2.1.4] Is crossover used for offspring generation?
+      [5.4.2.1.4.1] Is Simulated Binary Crossover (SBX) used for offspring generation?
+      [5.4.2.1.4.2] Is a crossover method other than SBX used for offspring generation?
+    [5.4.2.1.5] Is a Differential Evolution (DE) operator used for offspring generation?
+    [5.4.2.1.6] Is a Particle Swarm Optimization (PSO) operator used for offspring generation?
+    [5.4.2.1.7] Is a combination strategy other than crossover, DE, or PSO used for offspring generation?
+  [5.4.2.2] Does the algorithm sample new solutions from a learned probabilistic model of the population?
+    [5.4.2.2.1] Does the algorithm use the Estimation of Distribution Algorithm (EDA)?
+    [5.4.2.2.2] Does the algorithm use the Covariance Matrix Adaptation Evolution Strategy (CMA-ES)?
+    [5.4.2.2.3] Does the algorithm use a learned probabilistic model-based strategy different from EDA and CMA-ES?
+
+Subsection 5.5: Offspring Modification
+[5.5.1] Are solutions modified by operations that do not directly combine information from multiple parent solutions (e.g., mutation or local refinement)?
+  [5.5.1.1] Is every individual guaranteed to undergo a non-identity mutation/refinement step that changes its values?
+  [5.5.1.2] Does the modification (mutation/refinement) explicitly clone or branch a single parent solution to produce multiple distinct mutated offspring from that one individual? (Answer 0 if mutation simply alters an existing offspring 1-to-1).
+  [5.5.1.3] Is polynomial mutation used?
+  [5.5.1.4] Is Gaussian mutation used?
+  [5.5.1.5] Is uniform mutation used?
+  [5.5.1.6] Is a mutation strategy other than polynomial, Gaussian, or uniform used?
+  [5.5.1.7] Is a dedicated local search or refinement phase applied to the solutions?
+    [5.5.1.7.1] Does the local search use approximated gradient information (e.g., finite differences) to determine the search direction?
+
+Subsection 5.6: Environmental Selection
+[5.6.1] Is there a selection mechanism determining which solutions survive?
+  [5.6.1.1] Is selection based on dominance ranking?
+    [5.6.1.1.1] Is non-dominated sorting used for selection?
+    [5.6.1.1.2] Are dominance counts explicitly used for ranking solutions?
+    [5.6.1.1.3] Does the algorithm use a modified or relaxed Pareto dominance relation (e.g., epsilon-dominance, g-dominance, or angle-penalized dominance) rather than strict standard Pareto dominance?
+  [5.6.1.2] Is selection based on a non-indicator scalarization or decomposition?
+    [5.6.1.2.1] Is weighted sum used for scalarization?
+    [5.6.1.2.2] Is (modified) Tchebycheff used for scalarization?
+    [5.6.1.2.3] Is PBI (Penalty-based Boundary Intersection) used for scalarization?
+    [5.6.1.2.4] Is a scalarization method other than weighted sum, Tchebycheff, or PBI used?
+    [5.6.1.2.5] Are computational resources allocated adaptively across subproblems in scalarization?
+  [5.6.1.3] Is selection based on explicitly defined reference points, reference lines, or reference vectors for solution association (distinct from scalarization weights)?
+    [5.6.1.3.1] Are the reference points, reference lines, or reference vectors dynamically adapted during the run?
+    [5.6.1.3.2] Are solutions explicitly associated with the closest reference point or reference vector?
+  [5.6.1.4] Is selection based on quality indicators?
+    [5.6.1.4.1] Is Hypervolume used as a quality indicator for selection?
+    [5.6.1.4.2] Is R2 used as a quality indicator for selection?
+    [5.6.1.4.3] Is the epsilon-indicator used as a quality indicator for selection?
+    [5.6.1.4.4] Is the Inverted Generational Distance (IGD) based indicator used for selection?
+    [5.6.1.4.5] Is a quality indicator other than Hypervolume, R2, epsilon, or IGD used for selection?
+  [5.6.1.5] Does the algorithm include an explicit mechanism (not through indicators like Hypervolume) to promote diversity in the population?
+    [5.6.1.5.1] Is crowding distance in objective space used as a diversity mechanism for Environmental Selection?
+    [5.6.1.5.2] Is crowding distance in decision space used as a diversity mechanism for Environmental Selection?
+    [5.6.1.5.3] Is k-nearest neighbor distance used as a diversity mechanism for Environmental Selection?
+    [5.6.1.5.4] Is grid-based density estimation used as a diversity mechanism for Environmental Selection?
+    [5.6.1.5.5] Is angle or cosine similarity used as a diversity mechanism for Environmental Selection?
+    [5.6.1.5.6] Is Shift-Based Density Estimation used as a diversity mechanism for Environmental Selection?
+  [5.6.1.6] Does the algorithm maintain an explicit set of subproblems if decomposition is used?
+    [5.6.1.6.1] Are weight vectors fixed throughout the run if decomposition is used?
+    [5.6.1.6.2] Are weight vectors adapted during the run if decomposition is used?
+    [5.6.1.6.3] Is each solution associated with a specific subproblem if decomposition is used?
+    [5.6.1.6.4] Is a neighborhood structure defined among subproblems if decomposition is used?
+
+Section 6: Surrogate Model Assistance
+[6.1] Does the algorithm use a surrogate model to reduce expensive evaluations?
+  [6.1.1] Is the surrogate used to approximate objective functions?
+  [6.1.2] Is an acquisition or infill criterion used to select evaluation points?

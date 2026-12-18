@@ -1,0 +1,220 @@
+I need help analyzing the implementation of one PlatEMO algorithm based strictly on its provided source code.
+
+This run is part of a repeated benchmarking pipeline, so consistency across runs matters. However, your answers must be specific to the single algorithm provided in this input.
+
+Your task is to analyze the algorithm: [X].
+
+The provided code includes the algorithm code, helper files, and a few core PlatEMO files. Some helper files may not actually be used by this algorithm. You must carefully trace the default execution path through the relevant helper calls, including helper functions that call other helper functions, until you determine the algorithm’s actual implemented behavior.
+
+The focus is only on behavior when solving real-valued, deterministic (non-noisy), static (non-dynamic), unconstrained bi-objective optimization problems.
+
+For this task:
+- "Unconstrained" includes problems without additional constraints, or with box constraints only (variable bounds).
+- Ignore code that is relevant only to constrained problems with extra inequality/equality constraints.
+- Ignore code that is relevant only to noisy, dynamic, or non-real-valued problems.
+- Ignore code that is relevant only for a higher number of objectives (M > 2). Assume everything is run with two objectives (M = 2).
+- Assume default parameter settings unless explicitly stated otherwise.
+- Population size is set to 100.
+- Only behavior on the relevant default execution path counts.
+
+### Core rules
+1. Base all answers strictly on the provided source code.
+2. Do not use external knowledge of the algorithm, its paper, its standard family behavior, or its name.
+3. Classify the algorithm by what the code actually does, not by what functions are called or how they are named.
+4. A property counts only if it is actually used, reachable, or clearly active on the relevant default execution path for the target problem class.
+5. If functionality is merely present somewhere in an unused helper file, that does not count.
+6. If a mechanism is possible under ordinary default stochastic execution, it still counts as present, even if it is not guaranteed to happen in every run.
+7. Generic PlatEMO helper behavior does count if it is actually used on the reachable default execution path.
+
+### How to interpret the questionnaire
+The questionnaire is hierarchical.
+- Parent questions ask whether a broader property is present at all.
+- Child questions record important specific ways in which that broader property may be implemented.
+- If any child question is true, the parent should normally also be true.
+- A parent may still be true even if all listed children are false, if the broader property is implemented in some other way not explicitly listed among the children.
+- Use this hierarchy as a consistency check, but always follow the code first.
+
+### Threshold for answering "1"
+Use a minimal threshold for answering "1".
+If anything on the relevant default execution path satisfies the question as written, answer "1".
+
+This includes cases where the property is:
+- minor,
+- occasional,
+- stage-specific,
+- only one of several mechanisms,
+- active only in some branches that are still reachable under the relevant default setting,
+- stochastic but possible under normal execution.
+
+Do not be conservative. If the property is present anywhere relevant, answer "1".
+At the same time, read each question carefully and answer exactly what it asks. The questions must be interpreted strictly by the definitions.
+
+### Calibration examples (boundary cases)
+Use these to calibrate your threshold for "1", "0", and "?":
+
+**Example A → answer "1":**
+If code contains a block that is triggered by random chance, even if this triggers only ~1% of the time, it is reachable under normal stochastic execution. Answer "1" for questions about the existence of that behavior.
+
+**Example B → answer "0":**
+Code contains a section that only applies if the problem is binary. For real-valued problems, this branch is never reached. Answer "0" for such cases.
+
+**Example C → answer "0":**
+A helper file `OperatorPSO.m` exists in the provided files, but the algorithm's main loop and all reachable call chains never import or call it. Answer "0" for any property that would depend on that file.
+
+**Example D → answer "1":**
+The algorithm uses an exotically named helper function. Trace through it and determine the actual behavior. If the behavior is the one the questionnaire is asking about, answer "1", regardless of how the function is named.
+
+### Definitions: Parameters vs. Operators vs. State Variables
+"Parameters" refers to algorithmic control quantities such as mutation rate, crossover probability, scaling factors, penalty weights, or any effective control magnitude computed from them.
+- Example: If the effective mutation probability or step size is computed as `proM/D`, that counts as parameter dependence on `D`.
+- Pure scaling of a control magnitude does not, by itself, mean that the operator/procedure changed.
+
+"Operators/procedures" refers to the actual type of operation or the internal procedure used.
+- Example: If low dimension uses one mutation operator and high dimension uses another, that is an operator/procedure change.
+- Example: If the same operator family is used, but a different internal procedure or formula is selected in higher dimensions, that is also an operator/procedure change.
+- If only the numeric strength/probability/scale changes while the same operator and same procedure remain in use, that is not an operator/procedure change.
+
+"State variables" refers to optimization-relevant auxiliary quantities that are updated or recomputed during the run and then used by later optimization steps.
+- Examples include: phase flags, epsilon thresholds, ideal/nadir/reference values, normalization bounds, grid bounds, weight vectors, reference points, max/worst-point trackers.
+- Fresh recomputation from the current population still counts as adapting state variables if the recomputed quantities are optimization-relevant and used by later steps.
+- CRITICAL: A variable counts as a "state variable" even if it is just a local matrix passed as an argument between functions in a loop. It does not need to be saved as a persistent class property.
+
+### CRITICAL DISAMBIGUATIONS (PlatEMO-Specific Rules)
+The following rules override any general domain knowledge you may have. You must apply these literal definitions when tracing the code:
+
+#### 1. Dimensionality Dependence (1/D)
+In EC, a mutation rate of `1/D` is standard practice. However, for this questionnaire, you MUST count `1/D` (or any mathematical inclusion of `D` in a probability, step-size, or parameter) as an explicit dependence on dimensionality. Do not let domain knowledge override this.
+Do not count trivial use of D only for array sizes, indexing, or iteration over decision variables.
+
+#### 2. Static Stochasticity vs. Change During Run
+If an algorithm uses a fixed probability to choose between operators (e.g., `if rand() < 0.5 do A else do B`), this DOES NOT count as changing operators during the run. "Change during the run" requires a temporal schedule (e.g., based on FE) or performance-based adaptation.
+
+#### 3. Strict Pareto Elitism
+Answer "1" as long as the algorithm NEVER prefers a dominated solution over a non-dominated one. If an algorithm discards non-dominated solutions ONLY because the capacity limit is reached and all remaining solutions are equally non-dominated (e.g., truncating Front 1), this STILL COUNTS as strict Pareto elitism. Answer "0" only if a non-dominated solution is discarded while a dominated solution is kept.
+
+#### 4. Taxonomy Overlap (DE vs. Crossover)
+If an algorithm uses Differential Evolution (DE) or Particle Swarm Optimization (PSO), answer "1" for those specific questions. DO NOT answer "1" for Crossover, even though DE uses binomial crossover internally. Treat Crossover, DE, and PSO as mutually exclusive primary operations.
+
+#### 5. Number of Combined Solutions
+Count all distinct parent solutions that contribute genetic/variable information to a single offspring.
+- Standard Genetic Algorithm crossover combines exactly 2 solutions.
+- Standard Differential Evolution (DE) combining a base vector and a difference vector from two other parents counts as combining exactly 3 solutions.
+- Standard Particle Swarm Optimization (PSO) combining a particle, its personal best, and a global best counts as combining exactly 3 solutions.
+(Note: If an algorithm uses multiple schemes, e.g., 50% GA and 50% DE, answer "1" for both 2-parent and 3-parent combinations).
+
+#### 6. Offspring-Generation vs. Modification
+- For offspring-generation questions, focus on how information is transferred from existing solutions into offspring.
+- For independent modification questions, count operations that do not directly combine information from multiple parent solutions.
+
+#### 7. Parent Selection & Scoring Rules
+- Tournament selection counts as non-uniform stochastic parent selection, but it does not count as probability proportional to score/rank unless the selection is explicitly sampled in proportion to that score/rank.
+- Stochastic vs. Uniform (randperm): If an algorithm uses `randperm` to shuffle the population for parent pairing, this COUNTS as stochastic parent selection. However, because every individual is selected exactly once (100% chance), the selection chances are UNIFORM. Therefore, answer "0" for non-uniform chances.
+- "Exact same scoring rule": This refers to the *metrics* used to evaluate solutions (e.g., both use FrontNo and CrowdingDistance), not the selection mechanism itself. If environmental selection uses Truncation based on Front/Distance, and parent selection uses a Tournament based on the exact same Front/Distance arrays, answer "1". Answer "0" if parent selection calculates a different or additional fitness metric than environmental selection.
+
+#### 8. Objective-Scale Balancing
+- Mixed Statistics: If an algorithm computes multiple statistics for objective-scale balancing (e.g., an ideal point Zmin and a nadir point Zmax), and AT LEAST ONE of them includes dominated solutions, answer "1" for [2.2.1] (dominated solutions can influence) and "0" for [2.2.2] (computed ONLY from non-dominated).
+- Thresholds: Objective-scale balancing includes dynamically setting algorithmic thresholds (e.g., the epsilon in epsilon-dominance) based on the maximums, minimums, or ranges of the objectives.
+
+#### 9. NDSort vs. Dominance Counts
+- In PlatEMO, `FrontNo == 1` contains the strictly non-dominated solutions. Any solution with `FrontNo > 1` is dominated by at least one other solution. If a statistic uses `MaxFNo` and `MaxFNo > 1`, it IS using dominated solutions.
+- Do not answer "1" for Non-Dominated Sorting ([5.6.1.1.1]) just because an algorithm isolates non-dominated solutions. Non-Dominated Sorting requires partitioning the population into discrete fronts (e.g., Front 1, Front 2 via NDSort). If an algorithm instead calculates a continuous fitness score by counting dominators/dominatees (e.g., SPEA2-style R < 1 thresholding), this is Dominance Counting ([5.6.1.1.2]), NOT Non-Dominated Sorting.
+
+#### 10. Decomposition vs. Association (UniformPoint)
+Both methods often generate weight vectors W using `UniformPoint`.
+- True Decomposition ([5.6.1.6]) explicitly divides the problem into scalarized subproblems. Look for the calculation of a neighborhood structure among the weight vectors (e.g., `pdist2(W, W)`) and solutions being updated strictly within their neighborhoods.
+- Association ([5.6.1.3]) uses vectors merely to maintain diversity. Look for solutions being projected onto reference lines to calculate perpendicular distances, without a fixed neighborhood structure updating specific subproblems.
+
+#### 11. Diversity & k-NN
+- For diversity questions, count only explicit diversity-related mechanisms used in environmental selection for the active population. Do not count diversity logic used only for archive pruning, parent selection, or reference-point maintenance.
+- k-Nearest Neighbor (k-NN) Distance: Any mechanism that computes pairwise distances (e.g., using `pdist2`) and uses the distance to the k-th nearest neighbor to measure density or remove crowded solutions counts as k-NN. This INCLUDES k=1 (using the distance to the single closest neighbor).
+
+#### 12. Threshold for "Other" (Catch-all questions)
+LLMs tend to overuse "Other" categories. You must be highly conservative. If a mechanism is a specific implementation or variation of a listed option (e.g., "Grid Coordinate Point Distance" is just a specific math implementation of "Grid-based density estimation"), answer "1" for the listed option and "0" for "Other". Do not use "Other" just because the algorithm uses unique acronyms or custom math.
+
+#### 13. Floating Point Rounding
+Do not count simple floating-point rounding (e.g., `roundn(PopObj, -10)`) or minor tolerance checks (`1e-6`) as a "modified or relaxed Pareto dominance relation". Only count explicit algorithmic strategies like epsilon-dominance.
+
+#### 14. Multiple Active Populations
+If an algorithm divides the population into distinct active sub-groups or sub-archives (e.g., FA, DA, FEA) that use different selection criteria or independently generate offspring, this COUNTS as maintaining multiple active populations ([5.1.1.3]=1). Do not treat them merely as passive external archives.
+
+#### 15. Archive Questions
+For archive questions, count only archive behavior that is actually used on the relevant default path. If the questionnaire asks whether a structure (like an Archive) is used for a process (like Environmental Selection), indirect use does count. For example, if the Archive is used to calculate an ideal point, and that ideal point is then used in Environmental Selection, the Archive counts as being used for Environmental Selection.
+
+#### 16. Phases / Stages
+A phase or stage counts only if it is reachable on the relevant default execution path. Count multiple phases/stages if the reachable default path contains distinct time-dependent stages (e.g., phase A for one portion of the run and phase B later). Do not count a simple smooth decay by itself as a phase/stage.
+
+#### 17. Variable Grouping
+For this benchmark, generic `Problem.encoding` handling in shared PlatEMO operators does not count as search-variable grouping, because the benchmark concerns real-valued variables only. Count variable grouping only when the algorithm explicitly partitions real decision variables into groups for different treatment.
+
+### Uncertainty
+The expected output is mostly binary, and in normal cases the questions should be answerable from the code.
+You may still answer "?" if, after careful tracing, the code is genuinely too ambiguous or insufficient to determine the answer confidently.
+However:
+- "?" should be rare,
+- it is not the expected outcome,
+- use "?" only when it is clearly better than forcing a false positive or false negative.
+Do not use "?" as a shortcut for shallow analysis.
+
+### What you must do before answering
+Before producing the final JSON:
+1. Trace the initialization logic.
+2. Trace parent selection.
+3. Trace offspring generation.
+4. Trace mutation / refinement / local-search logic.
+5. Trace environmental selection / survival selection.
+6. Trace archive usage.
+7. Trace any dimensionality dependence, objective-scale balancing, adaptive behavior, phase changes, restart logic, or decomposition/reference-vector logic.
+8. Trace any other code that is required for the algorithm to run.
+9. Cross-check your answers against the questionnaire hierarchy for consistency.
+
+### meta_gap_note
+In addition to the questionnaire answers, include one required field called "meta_gap_note".
+
+This field is only for default-path properties or mechanisms of the algorithm that are relevant to the target problem class here:
+- real-valued,
+- deterministic,
+- static,
+- unconstrained bi-objective optimization.
+
+Use "meta_gap_note" only if the algorithm contains some relevant behavior, mechanism, or design choice that materially affects optimization behavior and is not captured anywhere in the questionnaire at all.
+
+Because the questionnaire was written broadly, the expected value of "meta_gap_note" is usually: "none"
+
+Only write something other than "none" if you find a genuinely relevant property that applies to the target problem class and is not covered anywhere in the questionnaire. Do not use this field for minor wording issues, small variations of already covered concepts, or observations that are already reasonably captured by existing questionnaire items.
+
+Treat "meta_gap_note" as a taxonomy escape hatch, not as a place for general comments.
+
+### Output format
+Return exactly one valid JSON object and nothing else.
+
+The JSON object must contain exactly one top-level key: the algorithm name "[X]".
+
+The value of that key must be an object containing:
+- one entry for every questionnaire key,
+- and one required field called "meta_gap_note".
+
+For every questionnaire key (for example, "[1.1]" or "[5.4.2.1.4]"), the value must be an object with exactly these fields:
+- "answer": one of "1", "0", "?"
+- "evidence": a short, concrete recap line grounded in the code
+
+The field "meta_gap_note" must be a string.
+
+Prefer evidence lines that name the relevant function/file and the key operation or condition.
+
+### Example output shape
+{
+  "AlgorithmName": {
+    "[1.1]": {"answer": "1", "evidence": "OperatorGA and PROBLEM.CalDec clamp decision variables to bounds before evaluation."},
+    "[1.1.1]": {"answer": "1", "evidence": "..."},
+    "...": {"answer": "0", "evidence": "..."},
+    "meta_gap_note": "none"
+  }
+}
+
+### Important output restrictions
+- Output JSON only.
+- Do not include markdown fences.
+- Do not include commentary before or after the JSON.
+- Use the exact bracketed questionnaire IDs as keys.
+- Every questionnaire key must be present exactly once.
+- Keep each evidence string short and concrete.
